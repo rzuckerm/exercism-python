@@ -1,19 +1,20 @@
-NumberT = int | float
+"""Functions to determine the type of triangle based on its sides."""
+Number = int | float
 
 
-def equilateral(sides: list[NumberT]) -> bool:
+def equilateral(sides: list[Number]) -> bool:
     return _is_valid_triangle(sides) and len(set(sides)) == 1
 
 
-def isosceles(sides: list[NumberT]):
+def isosceles(sides: list[Number]):
     return _is_valid_triangle(sides) and len(set(sides)) <= 2
 
 
-def scalene(sides: list[NumberT]):
+def scalene(sides: list[Number]):
     return _is_valid_triangle(sides) and len(set(sides)) == 3
 
 
-def _is_valid_triangle(sides: list[NumberT]) -> bool:
+def _is_valid_triangle(sides: list[Number]) -> bool:
     return (
         all(side > 0 for side in sides)
         and sides[0] + sides[1] > sides[2]
