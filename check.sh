@@ -1,13 +1,13 @@
 #!/bin/bash
 set -ex
-black -l 120 .
+files=$(cat .exercism/config.json | jq -r '.files.solution[]')
+black -l 120 ${files}
 
 if [ -e pylintrc ]
 then
-    pylint *.py
+    pylint ${files}
 else
-    pylint --rcfile ../pylintrc *.py
+    pylint --rcfile ../pylintrc ${files}
 fi
 
 pytest -vvl "${@}"
-
