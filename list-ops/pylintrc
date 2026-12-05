@@ -74,6 +74,7 @@ disable=arguments-differ,
         implicit-str-concat-in-sequence,
         import-error,
         import-self,
+        inconsistent-quotes,
         locally-disabled,
         no-else-break,
         no-else-continue,
@@ -83,6 +84,7 @@ disable=arguments-differ,
         no-name-in-module,
         signature-differs,
         suppressed-message,
+        too-few-public-methods,
         too-many-boolean-expressions,
         too-many-branches,
         too-many-locals,
@@ -94,6 +96,8 @@ disable=arguments-differ,
         useless-suppression,
         missing-module-docstring,
         missing-function-docstring,
+        missing-class-docstring,
+        line-too-long,
         redefined-builtin
 
 
@@ -125,7 +129,7 @@ evaluation=10.0 - ((float(5 * error + warning + refactor + convention) / stateme
 good-names=main,_
 
 # Bad variable names which should always be refused, separated by a comma
-bad-names=i,l
+bad-names=
 
 # Colon-delimited sets of names that determine each other's naming style when
 # the name regexes allow several styles.

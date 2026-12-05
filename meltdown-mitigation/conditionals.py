@@ -1,6 +1,6 @@
 """Functions to prevent a nuclear meltdown."""
 
-NumberT = int | float
+Number = int | float
 
 CRITICAL_TEMP = 800
 MIN_ELECTRONS_PER_SECOND = 500
@@ -14,7 +14,7 @@ LOW_THRESH = 0.9
 NORMAL_ABS_THRESH = 0.1
 
 
-def is_criticality_balanced(temperature: NumberT, neutrons_emitted: NumberT) -> bool:
+def is_criticality_balanced(temperature: Number, neutrons_emitted: Number) -> bool:
     """Verify criticality is balanced.
 
     :param temperature: int or float - temperature value in kelvin.
@@ -34,7 +34,7 @@ def is_criticality_balanced(temperature: NumberT, neutrons_emitted: NumberT) -> 
     )
 
 
-def reactor_efficiency(voltage: NumberT, current: NumberT, theoretical_max_power: NumberT) -> str:
+def reactor_efficiency(voltage: Number, current: Number, theoretical_max_power: Number) -> str:
     """Assess reactor efficiency zone.
 
     :param voltage: int or float - voltage value.
@@ -67,9 +67,7 @@ def reactor_efficiency(voltage: NumberT, current: NumberT, theoretical_max_power
     return "black"
 
 
-def fail_safe(
-    temperature: NumberT, neutrons_produced_per_second: NumberT, threshold: NumberT
-) -> str:
+def fail_safe(temperature: Number, neutrons_produced_per_second: Number, threshold: Number) -> str:
     """Assess and return status code for the reactor.
 
     :param temperature: int or float - value of the temperature in kelvin.
