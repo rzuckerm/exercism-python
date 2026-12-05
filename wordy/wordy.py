@@ -1,3 +1,4 @@
+"""Solve simple math word problems."""
 import operator
 
 OPERATIONS = {
@@ -9,6 +10,7 @@ OPERATIONS = {
 
 
 def answer(question: str) -> int:
+    """Provide the answer to a simple math word problem."""
     words = question.removesuffix("?").replace("by", "").split()
     if words[:2] != ["What", "is"]:
         raise ValueError("unknown operation")
@@ -31,5 +33,5 @@ def answer(question: str) -> int:
 def _get_value(words: list[str], index: int) -> tuple[int, list[str]]:
     try:
         return int(words[index]), words[index + 1 :]
-    except (IndexError, ValueError):
-        raise ValueError("syntax error")
+    except (IndexError, ValueError) as exc:
+        raise ValueError("syntax error") from exc
