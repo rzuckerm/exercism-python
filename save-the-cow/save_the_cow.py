@@ -11,6 +11,10 @@ class GameStatus(Enum):
     LOSE = -1
 
 
+class GameOverError(Exception):
+    """Error when guess after game is over"""
+
+
 class SaveTheCow:
     """The game"""
 
@@ -23,7 +27,7 @@ class SaveTheCow:
     def guess(self, char: str):
         """Guess a letter"""
         if self.status != GameStatus.ONGOING:
-            raise ValueError("You cannot guess after the game is over.")
+            raise GameOverError("You cannot guess after the game is over.")
 
         if char in self.word and char not in self.masked_word:
             self.masked_word = "".join(char if char == wch else mwch for wch, mwch in zip(self.word, self.masked_word))
