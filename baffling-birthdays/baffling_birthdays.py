@@ -16,13 +16,12 @@ def shared_birthday(birthdates: list[str]) -> bool:
 def random_birthdates(number: int) -> list[date]:
     """Generate `number` random birthdates"""
 
-    def get_year() -> int:
-        while isleap(year := randint(THIS_YEAR - 99, THIS_YEAR)):
-            pass
+    birthdates = []
+    while len(birthdates) < number:
+        if not isleap(year := randint(THIS_YEAR - 99, THIS_YEAR)):
+            birthdates.append(date(year, 1, 1) + timedelta(days=randint(0, 364)))
 
-        return year
-
-    return [date(get_year(), 1, 1) + timedelta(days=randint(0, 364)) for _ in range(number)]  # pylint: disable=C0104
+    return birthdates
 
 
 def estimated_probability_of_shared_birthday(number: int) -> float:
