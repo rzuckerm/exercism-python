@@ -26,4 +26,4 @@ def random_birthdates(number: int) -> list[date]:
 
 def estimated_probability_of_shared_birthday(number: int) -> float:
     """Estimate probability of a shared birthday for `number` people"""
-    return round(100.0 - 100.0 * prod(val / 365.0 for val in range(366 - number, 365)), 6)
+    return 100.0 - 100.0 * prod(val / 365.0 for val in range(366 - number, 365))
